@@ -105,6 +105,51 @@ a:hover {
   list-style: none;
 }
 
+/* ---------- Закладки «На раздел» и «к началу страницы» ---------- */
+/* Плавная прокрутка к закладке вместо резкого прыжка */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ссылки-закладки оформлены как кнопки-«таблетки» */
+.card-link {
+  display: inline-block;
+  margin: .25rem .5rem .25rem 0;
+  padding: .3rem .9rem;
+  border: 1px solid var(--choco-light);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: .9rem;
+}
+
+.card-link + .card-link {
+  margin-left: 0; /* убираем отступ Bootstrap между соседними ссылками */
+}
+
+.card-link:hover {
+  background-color: var(--choco);
+  color: var(--cream);
+}
+
+/* :target — элемент, на который указывает #закладка в адресе.
+   После перехода раздел подсвечивается карамельным цветом,
+   поэтому видно, куда привела ссылка, даже если страница короткая. */
+.card-subtitle,
+#top_of_page {
+  scroll-margin-top: 1rem; /* небольшой отступ сверху после прокрутки */
+  border-radius: .4rem;
+}
+
+.card-subtitle:target,
+#top_of_page:target {
+  animation: highlight 2s ease-out;
+}
+
+@keyframes highlight {
+  from { background-color: var(--caramel); }
+  to   { background-color: transparent; }
+}
+
 /* ---------- Карточка фото в альбоме ---------- */
 .photo-card {
   width: 240px;
